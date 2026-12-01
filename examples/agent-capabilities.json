@@ -1,0 +1,34 @@
+{
+  "name": "dianda-store-qa",
+  "version": "2.0.0",
+  "description": "餐饮小门店可信问答与经营分析智能体。只依据门店已发布知识回答，未知或高风险问题转人工。",
+  "capabilities": [
+    {
+      "name": "store.qa",
+      "description": "基于指定门店已发布知识回答顾客问题，返回状态与引用。",
+      "endpoint": "POST /api/agent/ask",
+      "input": ["store_id", "question", "session_id"],
+      "output": ["answer", "status", "citations", "needs_human", "mode"]
+    },
+    {
+      "name": "store.knowledge",
+      "description": "查询门店知识、健康度并维护草稿与发布版本。",
+      "endpoint": "/api/knowledge",
+      "access": "admin_token"
+    },
+    {
+      "name": "store.brief",
+      "description": "基于导入经营数据或明确标识的演示数据生成晨间简报。",
+      "endpoint": "/api/business/insights",
+      "access": "admin_token"
+    }
+  ],
+  "guardrails": [
+    "只使用当前门店已发布且未过期的知识。",
+    "未知菜品、服务、日期和动态经营信息转人工。",
+    "过敏、食品安全、医疗、赔偿等高风险问题不自动承诺。",
+    "演示数据与导入数据明确区分。",
+    "不收集身份证、手机号、完整地址等非必要个人信息。"
+  ],
+  "disclaimer": "当前为原型内测；能力文件描述目标接口，不表示已接入支付宝生产环境。"
+}

@@ -1,0 +1,259 @@
+{
+  "passed": true,
+  "summary": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "dianda-static.zip_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dianda-static.zip_size",
+      "passed": true,
+      "detail": 99029
+    },
+    {
+      "name": "dianda-static.zip_crc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dianda-static.zip_safe_paths",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "static_package_metadata",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "static_assets_exact_match",
+      "passed": true,
+      "detail": {
+        "referenced": [
+          "assets/index-Dls-rJBt.js",
+          "assets/index-DvUM_AFI.css"
+        ],
+        "actual": [
+          "assets/index-Dls-rJBt.js",
+          "assets/index-DvUM_AFI.css"
+        ]
+      }
+    },
+    {
+      "name": "dianda-skill.zip_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dianda-skill.zip_size",
+      "passed": true,
+      "detail": 2940
+    },
+    {
+      "name": "dianda-skill.zip_crc",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dianda-skill.zip_safe_paths",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "skill_name_matches_zip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cover_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cover_png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cover_16_9",
+      "passed": true,
+      "detail": [
+        1600,
+        900
+      ]
+    },
+    {
+      "name": "cover_under_5mb",
+      "passed": true,
+      "detail": 131092
+    },
+    {
+      "name": "video_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video_under_100mb",
+      "passed": true,
+      "detail": 1289139
+    },
+    {
+      "name": "video_probe",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video_duration_45_120s",
+      "passed": true,
+      "detail": 50.415
+    },
+    {
+      "name": "video_h264_aac",
+      "passed": true,
+      "detail": {
+        "video": "h264",
+        "audio": "aac"
+      }
+    },
+    {
+      "name": "ppt_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ppt_12_slides",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "name": "ppt_contains_94项后端测试",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ppt_contains_26项在线验收",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ppt_contains_13项升级验收",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ppt_contains_168项静态断言",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ppt_contains_等待短信审核",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ppt_contains_公网URL待定",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ppt_no_old_counts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ppt_no_unverified_ten_minutes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "acceptance_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "acceptance_passed",
+      "passed": true,
+      "detail": {
+        "total": 26,
+        "passed": 26,
+        "failed": 0
+      }
+    },
+    {
+      "name": "acceptance_26_checks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_acceptance_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_acceptance_passed",
+      "passed": true,
+      "detail": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    {
+      "name": "ai_benchmark_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ai_benchmark_honest_mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ai_benchmark_30_cases",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "user_study_summary_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "user_study_no_fabrication",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_phone_or_local_admin_token",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "sha256_file_exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sha256_dianda-static.zip",
+      "passed": true,
+      "detail": {
+        "expected": "5b4d8a55f68ace22c8568351b508d121fffaa729504e6b6fe3705b251497a488",
+        "actual": "5b4d8a55f68ace22c8568351b508d121fffaa729504e6b6fe3705b251497a488"
+      }
+    },
+    {
+      "name": "sha256_dianda-skill.zip",
+      "passed": true,
+      "detail": {
+        "expected": "cd34463b948f3f90621bc9bb8f3eeff691978985ca451fbbba3199567a6a071a",
+        "actual": "cd34463b948f3f90621bc9bb8f3eeff691978985ca451fbbba3199567a6a071a"
+      }
+    }
+  ]
+}

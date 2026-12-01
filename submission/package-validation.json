@@ -1,0 +1,15 @@
+{
+  "static": {
+    "bytes": 99029,
+    "entries": 4,
+    "assets": [
+      "assets/index-Dls-rJBt.js",
+      "assets/index-DvUM_AFI.css"
+    ]
+  },
+  "skill": {
+    "bytes": 2940,
+    "entries": 2,
+    "name": "dianda-skill"
+  }
+}

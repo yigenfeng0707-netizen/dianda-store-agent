@@ -1,0 +1,44 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.static
+*.pem
+*.key
+
+# Dependencies and builds
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+frontend/dist/
+*.tsbuildinfo
+
+# Runtime data
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+deploy/frontend/
+
+# Local agent state, backups and plans
+.v2c/
+.video_agent/
+.zhanlu/
+.zcode/
+
+# Competition source document and large media work files
+*.docx
+submission/media/pitch-source/
+submission/media/build/
+submission/media/build-v2/
+submission/media/archive/
+submission/dianda-static/
+submission/media/screenshot-*.png
+submission/media/alipay-beta-application-success.png
+submission/media/v2-home-*.png
+scripts/media/
+
+# OS metadata
+.DS_Store

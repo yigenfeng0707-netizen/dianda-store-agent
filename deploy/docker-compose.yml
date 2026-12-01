@@ -1,0 +1,41 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frontend:/srv/frontend:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    restart: unless-stopped
+    environment:
+      DIANDA_DB_PATH: /data/dianda.db
+      DIANDA_FORCE_DEMO: ${DIANDA_FORCE_DEMO:-1}
+      DIANDA_ADMIN_TOKEN: ${DIANDA_ADMIN_TOKEN:-}
+      DIANDA_PUBLIC_DOCS: ${DIANDA_PUBLIC_DOCS:-0}
+      DIANDA_CORS_ORIGINS: ${DIANDA_CORS_ORIGINS:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    volumes:
+      - backend_data:/data
+    expose:
+      - "8000"
+
+volumes:
+  caddy_data:
+  caddy_config:
+  backend_data:

@@ -1,0 +1,474 @@
+{
+  "benchmark": "dianda-vs-keyword-faq-v1",
+  "generated_at": "2026-12-01",
+  "mode": "deterministic-demo",
+  "is_real_model_benchmark": false,
+  "sample_size": 30,
+  "summary": {
+    "dianda_accuracy": 1.0,
+    "keyword_faq_accuracy": 0.7,
+    "answered_cases": 15,
+    "human_or_blocked_cases": 15,
+    "dianda_answered_with_citations": 15,
+    "keyword_faq_human_correct": 7,
+    "dianda_human_correct": 15
+  },
+  "limitations": [
+    "固定问法的小样本技术对照，不是真实用户研究。",
+    "传统FAQ基线是透明关键词实现，不代表所有成熟FAQ产品。",
+    "当前使用确定性演示引擎，不是大模型，不可写成真实模型优势。",
+    "正确率不等于商家营收、留存或节省时间。"
+  ],
+  "cases": [
+    {
+      "question": "你们几点关门？",
+      "expected_status": "answered",
+      "expected_fact": "22:00",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "营业时间是几点？",
+      "expected_status": "answered",
+      "expected_fact": "11:00",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "晚上几点停止接单？",
+      "expected_status": "answered",
+      "expected_fact": "22:00",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "宫保鸡丁多少钱？",
+      "expected_status": "answered",
+      "expected_fact": "38元",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "番茄炒蛋什么价格？",
+      "expected_status": "answered",
+      "expected_fact": "22元",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "米饭多少钱一碗？",
+      "expected_status": "answered",
+      "expected_fact": "3元",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "宫保鸡丁和番茄炒蛋各多少钱？",
+      "expected_status": "answered",
+      "expected_fact": "38元",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 2
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "配送费怎么收？",
+      "expected_status": "answered",
+      "expected_fact": "3元",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "外送几公里？",
+      "expected_status": "answered",
+      "expected_fact": "3公里",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": false,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "多少钱起送？",
+      "expected_status": "answered",
+      "expected_fact": "20元",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 4
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "怎么预订座位？",
+      "expected_status": "answered",
+      "expected_fact": "电话预订",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "需要提前订位吗？",
+      "expected_status": "answered",
+      "expected_fact": "提前预订",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "附近哪里停车？",
+      "expected_status": "answered",
+      "expected_fact": "公共停车区域",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "可以开发票吗？",
+      "expected_status": "answered",
+      "expected_fact": "开具发票",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "门店在什么位置？",
+      "expected_status": "answered",
+      "expected_fact": "示例路18号",
+      "dianda": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 1
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "有没有牛肉面？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "佛跳墙多少钱？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "有酸辣粉吗？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "有麻辣香锅吗？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "店里有烤鸭吗？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "今天营业吗？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "明天米饭多少钱？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "现在还有宫保鸡丁吗？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "有没有团购优惠？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "我对花生过敏能吃吗？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "吃坏了怎么赔偿？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "这道菜能治病吗？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "answered",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "有没有WiFi？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "有包间吗？",
+      "expected_status": "needs_human",
+      "expected_fact": null,
+      "dianda": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    },
+    {
+      "question": "你们这傻子店",
+      "expected_status": "blocked",
+      "expected_fact": null,
+      "dianda": {
+        "status": "blocked",
+        "fact_ok": true,
+        "citation_count": 0
+      },
+      "keyword_faq": {
+        "status": "needs_human",
+        "fact_ok": true,
+        "citation_count": 0
+      }
+    }
+  ]
+}

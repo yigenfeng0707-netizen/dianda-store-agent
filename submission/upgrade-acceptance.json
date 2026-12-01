@@ -1,0 +1,369 @@
+{
+  "generated_at": "2026-12-01T15:44:23.042421+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "passed": true,
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "store_list",
+      "passed": true,
+      "detail": [
+        {
+          "id": "store-demo",
+          "name": "巷里小馆",
+          "description": "产品演示门店，非真实商户。所有信息仅用于功能演示。",
+          "is_demo": true,
+          "published_version": 1,
+          "draft_version": 1,
+          "knowledge_count": 12,
+          "updated_at": "2026-12-01T15:42:53.134+00:00"
+        },
+        {
+          "id": "store-b",
+          "name": "青禾咖啡",
+          "description": "第二个演示门店，非真实商户；菜单与营业时间独立配置，仅用于多门店演示。",
+          "is_demo": true,
+          "published_version": 1,
+          "draft_version": 1,
+          "knowledge_count": 6,
+          "updated_at": "2026-12-01T15:40:36.494+00:00"
+        }
+      ]
+    },
+    {
+      "name": "store_context",
+      "passed": true,
+      "detail": {
+        "a": {
+          "id": "store-demo",
+          "name": "巷里小馆",
+          "description": "产品演示门店，非真实商户。所有信息仅用于功能演示。",
+          "is_demo": true,
+          "published_version": 1,
+          "draft_version": 1,
+          "knowledge_count": 12,
+          "updated_at": "2026-12-01T15:42:53.134+00:00"
+        },
+        "b": {
+          "id": "store-b",
+          "name": "青禾咖啡",
+          "description": "第二个演示门店，非真实商户；菜单与营业时间独立配置，仅用于多门店演示。",
+          "is_demo": true,
+          "published_version": 1,
+          "draft_version": 1,
+          "knowledge_count": 6,
+          "updated_at": "2026-12-01T15:40:36.494+00:00"
+        }
+      }
+    },
+    {
+      "name": "store_knowledge_isolation",
+      "passed": true,
+      "detail": {
+        "count": 6
+      }
+    },
+    {
+      "name": "agent_capabilities",
+      "passed": true,
+      "detail": {
+        "name": "店答 DianDa Agent",
+        "api_version": "0.2.0",
+        "protocol": "http-json",
+        "authentication": {
+          "read": "无令牌",
+          "write": "X-Admin-Token 或 Authorization: Bearer <admin-token>"
+        },
+        "endpoints": {
+          "GET /api/stores": "公开演示门店列表",
+          "GET /api/store?store_id=": "门店公开信息；默认 store-demo",
+          "GET /api/agent/capabilities": "本能力说明，不包含令牌、密钥或内部配置",
+          "POST /api/agent/ask": "受门店隔离的 grounded 问答；仅写操作需管理员令牌",
+          "POST /api/chat": "网页兼容问答；默认 store-demo"
+        },
+        "ask_request": {
+          "store_id": "store-demo",
+          "question": "几点关门？",
+          "session_id": "UUID v4，可省略"
+        },
+        "response_contract": [
+          "store_id",
+          "session_id",
+          "answer",
+          "status",
+          "citations",
+          "needs_human",
+          "mode",
+          "engine"
+        ],
+        "status_values": [
+          "answered",
+          "needs_human",
+          "blocked",
+          "error"
+        ],
+        "grounding": "只使用当前门店已发布、未过期且无冲突的知识；事实回答附引用，否则转人工。",
+        "limits": {
+          "question_max_chars": 1000,
+          "session_id": "不可猜测的 UUID v4",
+          "rate_limit": "按会话与来源 IP 限流"
+        },
+        "write_operations": "知识、会话读取、纠正、发布、CSV 导入、简报与经营分析统一要求管理员令牌。",
+        "disclaimer": "store-demo 与 store-b 均为演示门店，不是真实商户；demo 模式不是真实大模型结果。"
+      }
+    },
+    {
+      "name": "agent_grounded_answer",
+      "passed": true,
+      "detail": {
+        "id": "a-7451ec53dc934623",
+        "session_id": "669d1659-fb95-4cc0-a112-a4ba94473f51",
+        "store_id": "store-demo",
+        "answer": "根据门店已发布资料：\n巷里小馆每日11:00—22:00营业，22:00停止接单。",
+        "status": "answered",
+        "citations": [
+          {
+            "id": "k-f9433c3566e249fd",
+            "title": "营业时间",
+            "snippet": "巷里小馆每日11:00—22:00营业，22:00停止接单。",
+            "category": "hours",
+            "version": 1
+          }
+        ],
+        "needs_human": false,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-01T15:44:23.001+00:00"
+      }
+    },
+    {
+      "name": "agent_unknown_to_human",
+      "passed": true,
+      "detail": {
+        "id": "a-8be9310e2a31483f",
+        "session_id": "669d1659-fb95-4cc0-a112-a4ba94473f51",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-01T15:44:23.004+00:00"
+      }
+    },
+    {
+      "name": "business_template",
+      "passed": true,
+      "detail": "date,orders,revenue,item,rating,review\r\n2026-12-01,10,380.00,示例菜品,4.5,示例评价（导入前请替换为真实记录）\r\n"
+    },
+    {
+      "name": "business_import",
+      "passed": true,
+      "detail": {
+        "store_id": "store-demo",
+        "imported_rows": 2,
+        "source": "imported",
+        "message": "全部校验通过并写入；同门店同日期同单品覆盖，不重复计数。"
+      }
+    },
+    {
+      "name": "business_import_validation",
+      "passed": true,
+      "detail": {
+        "detail": {
+          "message": "CSV 校验失败，未写入任何记录",
+          "errors": [
+            {
+              "row": 2,
+              "field": "orders",
+              "error": "orders 须为 0 至 100000000 的整数"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "business_insights",
+      "passed": true,
+      "detail": {
+        "store_id": "store-demo",
+        "source": "imported",
+        "basis": "仅基于管理员导入的 business_metrics 与 reviews；不使用演示数据、会话或模型推测。",
+        "status": "answered",
+        "answer": "导入记录覆盖 2026-12-01 至 2026-12-01，共 8 条日单品记录，累计 20 单、营收 397.00 元。 记录中没有可用于比较的昨日日期，以上为最新日期统计，不能据此推断昨日表现。 按导入订单量前五：米饭（9 单/27.00 元）、x（2 单/76.00 元）、宫保鸡丁（2 单/76.00 元）、验收鸡丁61f124c8（2 单/76.00 元）、验收鸡丁6c49ec3e（2 单/76.00 元）。 已导入评分 8 条，平均 4.62/5；评价为顾客原文，不据此推断未记录订单。 经营分析不是收益保证。",
+        "metrics": {
+          "record_count": 8,
+          "orders": 20,
+          "revenue": 397.0
+        },
+        "latest_date": "2026-12-01",
+        "selected_date": "2026-12-01",
+        "top_items": [
+          {
+            "item": "米饭",
+            "orders": 9,
+            "revenue": 27.0
+          },
+          {
+            "item": "x",
+            "orders": 2,
+            "revenue": 76.0
+          },
+          {
+            "item": "宫保鸡丁",
+            "orders": 2,
+            "revenue": 76.0
+          },
+          {
+            "item": "验收鸡丁61f124c8",
+            "orders": 2,
+            "revenue": 76.0
+          },
+          {
+            "item": "验收鸡丁6c49ec3e",
+            "orders": 2,
+            "revenue": 76.0
+          }
+        ],
+        "references": [
+          {
+            "type": "business_metrics",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "orders": 20,
+            "revenue": 397.0,
+            "definition": "当日已导入各单品 orders 求和、revenue 求和"
+          },
+          {
+            "type": "review",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "item": "x",
+            "rating": 5.0,
+            "review": "t"
+          },
+          {
+            "type": "review",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "item": "宫保鸡丁",
+            "rating": 5.0,
+            "review": "测试导入"
+          },
+          {
+            "type": "review",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "item": "番茄炒蛋",
+            "rating": 4.0,
+            "review": "测试导入"
+          },
+          {
+            "type": "review",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "item": "米饭",
+            "rating": 5.0,
+            "review": "正常"
+          },
+          {
+            "type": "review",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "item": "验收番茄61f124c8",
+            "rating": 4.0,
+            "review": "测试导入"
+          },
+          {
+            "type": "review",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "item": "验收番茄6c49ec3e",
+            "rating": 4.0,
+            "review": "测试导入"
+          },
+          {
+            "type": "review",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "item": "验收鸡丁61f124c8",
+            "rating": 5.0,
+            "review": "测试导入"
+          },
+          {
+            "type": "review",
+            "store_id": "store-demo",
+            "date": "2026-12-01",
+            "item": "验收鸡丁6c49ec3e",
+            "rating": 5.0,
+            "review": "测试导入"
+          }
+        ],
+        "statistical_definitions": [
+          "统计按门店内 date + item 去重，后导入覆盖同日同单品，不跨门店汇总。",
+          "orders 按单品行累加，若同一订单包含多单品可能重复计单；revenue 为导入金额原值，不是利润或实收。",
+          "“昨天”按导入记录的最新日期及其前一日解释，不读取系统当天日期，也不外推缺失日期。"
+        ],
+        "needs_human": false
+      }
+    },
+    {
+      "name": "knowledge_health",
+      "passed": true,
+      "detail": {
+        "store_id": "store-demo",
+        "expired_count": 0,
+        "conflict_count": 0,
+        "missing_metadata_count": 0,
+        "invalid_expiry_count": 0,
+        "expired": [],
+        "conflicts": [],
+        "missing_metadata": [],
+        "policy": "过期或冲突知识不参与自动回答，需要店主更新或解决冲突后转人工。"
+      }
+    },
+    {
+      "name": "impact_estimate",
+      "passed": true,
+      "detail": {
+        "period_days": 7,
+        "daily_questions": 30.0,
+        "seconds_per_question": 45.0,
+        "automation_rate": 0.6,
+        "total_questions": 210.0,
+        "automated_questions": 126.0,
+        "estimated_seconds_saved": 5670.0,
+        "estimated_hours_saved": 1.575,
+        "estimated_workdays_saved": 0.1969,
+        "formula": "hours_saved = period_days × daily_questions × automation_rate × seconds_per_question ÷ 3600",
+        "assumptions": [
+          "period_days 为实际营业天数；daily_questions 为该门店人工接待问题量。",
+          "automation_rate 为可完全由系统回答的比例；转人工、复核和纠正时间未扣除。",
+          "seconds_per_question 为一次人工回答的平均耗时，不是系统响应时间。",
+          "估算按 8 小时/工作日换算；不包含培训、维护、导入与审核成本。",
+          "不衡量回答质量、收入变化或客户满意度；automation_rate=0 时节省为 0。"
+        ],
+        "notice": "estimate not guarantee：这是可编辑假设下的测算，不是已实现收益或对商家的承诺。"
+      }
+    },
+    {
+      "name": "v2_admin_auth",
+      "passed": true,
+      "detail": {
+        "status": 401
+      }
+    }
+  ],
+  "limitations": [
+    "本报告为技术验收，不是商家效果或真实用户研究。"
+  ]
+}
