@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Tests and builds must never use a developer's credentials or database.
-      DIANDA_DB_PATH: ${{ runner.temp }}/dianda-pytest.db
+      DIANDA_DB_PATH: dianda-pytest.db
       DIANDA_FORCE_DEMO: "1"
       DIANDA_ADMIN_TOKEN: ""
       OPENAI_API_KEY: ""
