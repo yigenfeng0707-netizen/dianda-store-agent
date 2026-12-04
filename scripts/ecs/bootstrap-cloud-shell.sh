@@ -8,6 +8,15 @@ umask 077
 : "${SITE_DOMAIN:=dianda.opcopcos.cn}"
 [[ "${GITHUB_REPO}" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { printf 'Invalid GITHUB_REPO.\n' >&2; exit 1; }
 [[ "${SITE_DOMAIN}" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] || { printf 'Invalid SITE_DOMAIN.\n' >&2; exit 1; }
+# Cloud Shell's temporary VM is not the ECS host. Refuse to install there.
+: "${ECS_PRIVATE_IP:=172.29.135.71}"
+actual_ip="$(curl -fsS --connect-timeout 2 --max-time 5 \
+    http://100.100.100.200/latest/meta-data/private-ipv4 2>/dev/null || true)"
+[[ "${actual_ip}" == "${ECS_PRIVATE_IP}" ]] || {
+    printf 'Refusing bootstrap: expected ECS private IP %s, got %s. Use the ECS remote terminal, not standalone Cloud Shell.\n' \
+        "${ECS_PRIVATE_IP}" "${actual_ip:-unknown}" >&2
+    exit 1
+}
 for command in curl jq tar sha256sum openssl; do
     command -v "${command}" >/dev/null 2>&1 || { printf 'Missing command: %s\n' "${command}" >&2; exit 1; }
 done

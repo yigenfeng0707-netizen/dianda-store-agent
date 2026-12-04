@@ -44,7 +44,7 @@ sudo docker ps --format '{{.Names}} {{.Ports}}'
 
 请勿停止现有OpenResty/NPM，也不要删除或修改其他域名的解析记录。
 
-推荐在Cloud Shell执行一条引导命令（自动下载、校验最新Release，并完成初始化）：
+推荐在ECS控制台的「远程连接」中打开内嵌Cloud Shell/终端，执行一条引导命令（自动下载、校验最新Release，并完成初始化）。不要使用独立的临时Cloud Shell虚拟机，脚本会校验ECS私网IP并拒绝错误主机：
 
 ```bash
 sudo -E bash -c 'export GITHUB_REPO=yigenfeng0707-netizen/dianda-store-agent SITE_DOMAIN=dianda.opcopcos.cn CADDY_HTTP_PORT=8080; curl -fsSL https://raw.githubusercontent.com/yigenfeng0707-netizen/dianda-store-agent/main/scripts/ecs/bootstrap-cloud-shell.sh | bash'
