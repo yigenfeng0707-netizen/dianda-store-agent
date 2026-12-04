@@ -90,8 +90,10 @@ jobs:
             --output-dir release \
             --commit "$GITHUB_SHA"
           test -f "release/$PACKAGE_ARCHIVE"
-          cp release/dianda-release-*.tar.gz release/dianda-release.tar.gz
+          rm -f release/dianda-release.tar.gz release/SHA256SUMS
+          cp "release/$PACKAGE_ARCHIVE" release/dianda-release.tar.gz
           (cd release && sha256sum dianda-release.tar.gz > SHA256SUMS)
+          (cd release && sha256sum --check SHA256SUMS)
 
       - name: Validate packaged Compose configuration
         env:
@@ -129,7 +131,7 @@ jobs:
           PY
 
           compose_file="$(mktemp --suffix=.yml)"
-          tar -xOf "$PACKAGE_ARCHIVE" dianda-release/docker-compose.yml > "$compose_file"
+          tar -xOf "release/$PACKAGE_ARCHIVE" dianda-release/docker-compose.yml > "$compose_file"
           SITE_DOMAIN=example.invalid ACME_EMAIL=release-check@example.invalid \
           DIANDA_ADMIN_TOKEN=local-validation-only \
             docker compose -f "$compose_file" config --quiet

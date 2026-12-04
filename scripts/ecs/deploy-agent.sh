@@ -187,7 +187,14 @@ else
     log "Installing release ${RELEASE_ID} into a new immutable directory."
     mkdir -p -- "${RELEASE_DIR}"
     chmod 700 -- "${RELEASE_DIR}"
-    cp -a -- "${SOURCE_DIR}/." "${RELEASE_DIR}/"
+    # Pipe a tar stream so dotfiles are copied without GNU/BSD cp differences.
+    (
+        cd -- "${SOURCE_DIR}"
+        tar -cf - .
+    ) | (
+        cd -- "${RELEASE_DIR}"
+        tar -xf -
+    )
 fi
 
 compose_cmd=(docker compose --project-directory "${SOURCE_DIR}" -f "${SOURCE_DIR}/docker-compose.yml")
