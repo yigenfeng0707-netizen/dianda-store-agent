@@ -110,41 +110,14 @@ printf '%s\n' "${checksum_lines[0]}" >"${DOWNLOAD_DIR}/verified.sha256"
 
 log "Archive checksum verified; validating paths."
 
-# GNU tar supplies member types and names. Reject links, devices, duplicates,
+# tarfile inspects member types directly. Reject links, devices, duplicates,
 # absolute paths and traversal before any member is written to disk.
-tar --list --verbose --numeric-owner --full-time \
-    --file "${DOWNLOAD_DIR}/${RELEASE_ARCHIVE}" >"${DOWNLOAD_DIR}/members.txt" \
-    || die "Cannot inspect release archive."
-
-python3 -I - "${DOWNLOAD_DIR}/members.txt" <<'PY'
-import re
+python3 -I - "${DOWNLOAD_DIR}/${RELEASE_ARCHIVE}" <<'PY'
 import sys
+import tarfile
 from pathlib import PurePosixPath
 
-entries = []
-with open(sys.argv[1], encoding="utf-8", errors="strict") as manifest:
-    for number, line in enumerate(manifest, 1):
-        match = re.match(r"^([^\s]+)\s+", line)
-        if match is None:
-            raise SystemExit(f"Malformed tar listing at line {number}")
-        kind = match.group(1)
-        fields = line.split()
-        name = fields[-1]
-        if kind not in {"-", "d"}:
-            raise SystemExit(f"Archive member is not a regular file/directory: {name}")
-        if not name or name.startswith("/") or "\\" in name:
-            raise SystemExit(f"Unsafe archive path: {name!r}")
-        path = PurePosixPath(name)
-        if path.is_absolute() or ".." in path.parts:
-            raise SystemExit(f"Unsafe archive path: {name!r}")
-        if not path.parts or path.parts[0] != "dianda-release":
-            raise SystemExit(f"Archive member is outside dianda-release/: {name!r}")
-        if any(part in {".env", "dianda.db"} for part in path.parts):
-            raise SystemExit(f"Secrets/database are forbidden in the release: {name!r}")
-        if name in entries:
-            raise SystemExit(f"Duplicate archive member: {name!r}")
-        entries.append(name)
-
+entries = set()
 required = {
     "dianda-release/docker-compose.yml",
     "dianda-release/Caddyfile",
@@ -154,6 +127,25 @@ required = {
     "dianda-release/scripts",
     "dianda-release/release.json",
 }
+with tarfile.open(sys.argv[1], mode="r:gz") as archive:
+    for member in archive.getmembers():
+        name = member.name
+        if not member.isfile() and not member.isdir():
+            raise SystemExit(f"Archive member is not a regular file/directory: {name!r}")
+        if not name or name.startswith("/") or "\\" in name:
+            raise SystemExit(f"Unsafe archive path: {name!r}")
+        path = PurePosixPath(name)
+        if path.is_absolute() or ".." in path.parts:
+            raise SystemExit(f"Unsafe archive path: {name!r}")
+        if not path.parts or path.parts[0] != "dianda-release":
+            raise SystemExit(f"Archive member is outside dianda-release/: {name!r}")
+        normalized = str(path)
+        if any(part in {".env", "dianda.db"} for part in path.parts):
+            raise SystemExit(f"Secrets/database are forbidden in the release: {name!r}")
+        if normalized in entries:
+            raise SystemExit(f"Duplicate archive member: {name!r}")
+        entries.add(normalized)
+
 missing = sorted(required.difference(entries))
 if missing:
     raise SystemExit("Archive is missing required paths: " + ", ".join(missing))
