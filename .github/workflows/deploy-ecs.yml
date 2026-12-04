@@ -121,7 +121,7 @@ jobs:
           checksum_file = archive_path.parent / "SHA256SUMS"
           checksum_entries = checksum_file.read_text(encoding="utf-8").split()
           assert len(checksum_entries) == 2, f"Malformed checksum manifest: {checksum_entries!r}"
-          expected_name, expected_digest = checksum_entries
+          expected_digest, expected_name = checksum_entries
           assert expected_name == archive_path.name, (
               f"Checksum filename {expected_name!r} does not match {archive_path.name!r}; "
               f"manifest={checksum_file.read_text(encoding='utf-8')!r}"
