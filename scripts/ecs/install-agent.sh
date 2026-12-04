@@ -81,6 +81,14 @@ if [[ ! -e "${DEPLOY_ROOT}/.env" ]]; then
             printf 'ACME_EMAIL=%s\n' "$(quote_env "${ACME_EMAIL}")"
             printf 'DIANDA_ADMIN_TOKEN=%s\n' "$(quote_env "${DIANDA_ADMIN_TOKEN}")"
             printf 'DIANDA_FORCE_DEMO=1\nDIANDA_PUBLIC_DOCS=0\n'
+            for name in CADDY_HTTP_PORT CADDY_HTTPS_PORT; do
+                value="${!name:-}"
+                if [[ -n "${value}" ]]; then
+                    [[ "${value}" =~ ^[0-9]+$ ]] || die "${name} must be numeric."
+                    (( value >= 1 && value <= 65535 )) || die "${name} must be between 1 and 65535."
+                    printf '%s=%s\n' "${name}" "${value}"
+                fi
+            done
         } >"${DEPLOY_ROOT}/.env"
     ) || die "Could not create .env; it may already exist. Existing file was not overwritten."
     chown "${DEPLOY_USER}:${DEPLOY_USER}" "${DEPLOY_ROOT}/.env"
