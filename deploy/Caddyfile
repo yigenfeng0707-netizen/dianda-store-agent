@@ -4,7 +4,7 @@
 
 {$SITE_DOMAIN} {
 	encode zstd gzip
-	reverse_proxy /api/* 127.0.0.1:8000
+	reverse_proxy /api/* backend:8000
 
 	header {
 		X-Content-Type-Options nosniff
