@@ -4,8 +4,8 @@ set -euo pipefail
 umask 077
 
 readonly DEPLOY_ROOT=/opt/dianda
-readonly SCRIPT_DIR
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+readonly SCRIPT_DIR
 readonly DEPLOY_USER=deploy
 readonly GITHUB_REPO="${GITHUB_REPO:-yigenfeng0707-netizen/dianda-store-agent}"
 readonly SERVICE_FILE=/etc/systemd/system/dianda-deploy.service
@@ -109,6 +109,7 @@ Type=oneshot
 User=${DEPLOY_USER}
 Group=${DEPLOY_USER}
 Environment=COMPOSE_PROJECT_NAME=dianda
+Environment=DIANDA_SYSTEMD_LOCK=1
 Environment=GITHUB_REPO=${GITHUB_REPO}
 ExecStart=/usr/bin/flock -n ${DEPLOY_ROOT}/.deploy.lock ${DEPLOY_ROOT}/scripts/ecs/deploy-agent.sh
 Nice=10

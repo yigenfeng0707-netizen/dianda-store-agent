@@ -50,8 +50,10 @@ with tarfile.open(sys.argv[1], "r:gz") as archive:
         if not member.isfile() and not member.isdir():
             raise SystemExit("Non-regular archive member")
         path = PurePosixPath(member.name)
+        if member.name == "." and member.isdir():
+            continue
         if path.is_absolute() or ".." in path.parts or not path.parts or path.parts[0] != "dianda-release":
-            raise SystemExit("Unsafe archive path")
+            raise SystemExit(f"Unsafe archive path: {member.name!r}")
         if member.name in names or any(part in {".env", "dianda.db"} for part in path.parts):
             raise SystemExit("Duplicate or forbidden archive member")
         names.add(member.name)

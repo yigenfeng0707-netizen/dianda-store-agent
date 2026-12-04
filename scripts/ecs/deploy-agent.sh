@@ -47,8 +47,10 @@ docker compose version >/dev/null 2>&1 || die "Docker Compose is unavailable."
 docker info >/dev/null 2>&1 || die "Cannot access the Docker daemon."
 
 # systemd already holds this lock; direct/manual runs get the same protection.
-exec 9>"${DEPLOY_ROOT}/.deploy.lock"
-flock -n 9 || die "Another deployment is already running."
+if [[ "${DIANDA_SYSTEMD_LOCK:-0}" != "1" ]]; then
+    exec 9>"${DEPLOY_ROOT}/.deploy.lock"
+    flock -n 9 || die "Another deployment is already running."
+fi
 DOWNLOAD_DIR="$(mktemp -d "${DEPLOY_ROOT}/.download.XXXXXXXX")"
 readonly DOWNLOAD_DIR
 EXTRACT_DIR="$(mktemp -d "${DEPLOY_ROOT}/.extract.XXXXXXXX")"
@@ -135,6 +137,8 @@ with tarfile.open(sys.argv[1], mode="r:gz") as archive:
         name = member.name
         if not member.isfile() and not member.isdir():
             raise SystemExit(f"Archive member is not a regular file/directory: {name!r}")
+        if name == "." and member.isdir():
+            continue
         if not name or name.startswith("/") or "\\" in name:
             raise SystemExit(f"Unsafe archive path: {name!r}")
         path = PurePosixPath(name)
