@@ -139,7 +139,7 @@ class Gate:
             ("13项升级验收", ("13项升级验收", "13升级在线")),
             ("168项静态断言", ("168项静态断言", "168静态断言")),
             ("等待短信审核", ("等待短信审核",)),
-            ("公网URL待定", ("公网URL待定",)),
+            ("公开静态演示已上线", ("静态演示已上线", "公开演示已上线")),
         ]
         for label, alternatives in required_groups:
             self.check(f"ppt_contains_{label}", any(value in text for value in alternatives))

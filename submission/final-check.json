@@ -14,7 +14,7 @@
     {
       "name": "dianda-static.zip_size",
       "passed": true,
-      "detail": 99029
+      "detail": 99044
     },
     {
       "name": "dianda-static.zip_crc",
@@ -36,11 +36,11 @@
       "passed": true,
       "detail": {
         "referenced": [
-          "assets/index-Dls-rJBt.js",
+          "assets/index-DbIcc2Hz.js",
           "assets/index-DvUM_AFI.css"
         ],
         "actual": [
-          "assets/index-Dls-rJBt.js",
+          "assets/index-DbIcc2Hz.js",
           "assets/index-DvUM_AFI.css"
         ]
       }
@@ -157,7 +157,7 @@
       "detail": ""
     },
     {
-      "name": "ppt_contains_公网URL待定",
+      "name": "ppt_contains_公开静态演示已上线",
       "passed": true,
       "detail": ""
     },
@@ -243,8 +243,8 @@
       "name": "sha256_dianda-static.zip",
       "passed": true,
       "detail": {
-        "expected": "5b4d8a55f68ace22c8568351b508d121fffaa729504e6b6fe3705b251497a488",
-        "actual": "5b4d8a55f68ace22c8568351b508d121fffaa729504e6b6fe3705b251497a488"
+        "expected": "7581c0a12f987a767903dfdbe8077caedbf2ba0f051947834357bb70fd0d2a7d",
+        "actual": "7581c0a12f987a767903dfdbe8077caedbf2ba0f051947834357bb70fd0d2a7d"
       }
     },
     {

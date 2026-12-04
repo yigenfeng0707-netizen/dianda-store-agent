@@ -33,7 +33,7 @@ export default function Home({ demo = false }: { demo?: boolean }) {
           <div className="trust-row"><span><Icon name="check" size={15}/>回答附引用</span><span><Icon name="check" size={15}/>未知转人工</span><span><Icon name="check" size={15}/>数据可删除</span></div>
         </div>
         <div className="hero-visual" aria-label="店答应答界面预览">
-          <div className="preview-top"><span className="preview-avatar"><Icon name="leaf" size={18}/></span><div><strong>{storeName}</strong><small><span className="status-dot"/>店答在线 · 依据门店知识回答</small></div><span className="preview-label">{demo ? '演示预览' : '问答预览'}</span></div>
+          <div className="preview-top"><span className="preview-avatar"><Icon name="leaf" size={18}/></span><div><strong>{storeName}</strong><small><span className="status-dot"/>{demo ? '店答本地演示 · 依据本机门店资料' : '店答在线 · 依据门店知识回答'}</small></div><span className="preview-label">{demo ? '演示预览' : '问答预览'}</span></div>
           <div className="preview-body"><div className="preview-question">你们几点关门？</div><div className="preview-answer">{storeId === 'store-b' ? '青禾咖啡演示资料：每日 08:30—21:30 营业。' : '巷里小馆演示资料：每日 11:00—22:00 营业。'}<div className="preview-cite"><Icon name="book" size={13}/><span>引用 · 营业时间</span><Icon name="check" size={13}/></div></div><div className="preview-suggestions">{questions.slice(1, 3).map(q => <span key={q}>{q}</span>)}</div></div>
           <div className="preview-note"><Icon name="shield" size={14}/>没有依据时，店答会说“需要店主确认”</div>
           <span className="visual-stamp">可信 · 克制 · 有温度</span>

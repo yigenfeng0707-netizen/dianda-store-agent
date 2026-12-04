@@ -1,2 +1,2 @@
-5b4d8a55f68ace22c8568351b508d121fffaa729504e6b6fe3705b251497a488  submission/dianda-static.zip
+7581c0a12f987a767903dfdbe8077caedbf2ba0f051947834357bb70fd0d2a7d  submission/dianda-static.zip
 cd34463b948f3f90621bc9bb8f3eeff691978985ca451fbbba3199567a6a071a  submission/dianda-skill.zip
