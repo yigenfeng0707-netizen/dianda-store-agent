@@ -3,15 +3,16 @@
 	auto_https off
 }
 
-{$SITE_DOMAIN} {
+http://{$SITE_DOMAIN} {
 	encode zstd gzip
-	respond /healthz "ok"
-	reverse_proxy /api/* backend:8000
-
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Frame-Options SAMEORIGIN
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000
 	}
 
 	handle {

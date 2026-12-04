@@ -307,7 +307,9 @@ health_check() {
         # Caddy must be running and serving, not crash-looping on a port bind.
         caddy_status=1
         if [[ "$(docker compose ps --status running --services caddy 2>/dev/null)" == "caddy" ]] \
-            && docker compose exec -T caddy wget -qO- "http://127.0.0.1/healthz" 2>/dev/null | grep -qx 'ok'; then
+            && docker compose exec -T caddy wget -qO- \
+                --header="Host: ${site_domain}" "http://127.0.0.1/api/health" 2>/dev/null \
+                | grep -q '"service":"dianda-backend"'; then
             caddy_status=0
         fi
         if (( backend_status == 0 && caddy_status == 0 )); then

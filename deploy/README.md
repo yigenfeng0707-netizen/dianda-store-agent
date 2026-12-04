@@ -130,7 +130,7 @@ curl -I https://dianda.opcopcos.cn/
 
 - 首页200；
 - `/api/health`返回`dianda-backend`；
-- `/healthz`返回`ok`（部署代理同时检查后端API、Caddy运行状态与此端点）；
+- 部署代理同时检查后端容器API、Caddy运行状态和经Caddy的`/api/health`；
 - `/docs`、`/redoc`、`/openapi.json`返回404；
 - 无令牌访问`/api/brief`返回401；
 - 正确令牌可访问管理接口。
