@@ -92,7 +92,16 @@ jobs:
           test -f "release/$PACKAGE_ARCHIVE"
           rm -f release/dianda-release.tar.gz release/SHA256SUMS
           cp "release/$PACKAGE_ARCHIVE" release/dianda-release.tar.gz
-          (cd release && sha256sum dianda-release.tar.gz > SHA256SUMS)
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          archive = Path("release/dianda-release.tar.gz")
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          Path("release/SHA256SUMS").write_text(
+              f"{digest}  {archive.name}\n", encoding="utf-8"
+          )
+          PY
           (cd release && sha256sum --check SHA256SUMS)
 
       - name: Validate packaged Compose configuration

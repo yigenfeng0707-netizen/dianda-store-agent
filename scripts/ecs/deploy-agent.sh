@@ -96,7 +96,7 @@ curl --fail --silent --show-error --location --retry 3 \
 # A checksum manifest is public data: parse exactly one unadorned SHA-256 line.
 [[ -f "${DOWNLOAD_DIR}/${RELEASE_CHECKSUMS}" && ! -L "${DOWNLOAD_DIR}/${RELEASE_CHECKSUMS}" ]] \
     || die "Invalid checksum file."
-mapfile -t checksum_lines < <(jq -Rs \
+mapfile -t checksum_lines < <(jq -Rsr \
     'split("\n") | map(select(length > 0)) | select(length == 1) | .[0] |
      capture("^(?<hash>[0-9A-Fa-f]{64})[ \\t]+\\*?(?<name>dianda-release\\.tar\\.gz)$") |
      "\(.hash)  \(.name)"' \
@@ -233,7 +233,7 @@ fi
 
 find "${RELEASE_DIR}" -type d -exec chmod 700 {} +
 find "${RELEASE_DIR}" -type f -exec chmod 600 {} +
-chmod 600 -- "${RELEASE_DIR}/.env"
+install -m 600 -- "${DEPLOY_ROOT}/.env" "${RELEASE_DIR}/.env"
 # ROOT is overwritten; this is the immutable content-addressed release marker.
 printf '%s\n' "${RELEASE_ID}" >"${RELEASE_DIR}/.release-sha"
 chmod 600 -- "${RELEASE_DIR}/.release-sha"
