@@ -15,8 +15,8 @@ http://{$SITE_DOMAIN} {
 		reverse_proxy backend:8000
 	}
 
-	@docs path /docs /redoc /openapi.json
-	handle @docs {
+	@internal path /docs /redoc /openapi.json /__materials/*
+	handle @internal {
 		respond 404
 	}
 
