@@ -39,7 +39,14 @@ sudo ss -lntp | grep -E ':(80|443)\b' || true
 sudo docker ps --format '{{.Names}} {{.Ports}}'
 ```
 
-本机当前80端口已有openresty站点。若该站点仍需保留，不要直接停止；先将其配置为反向代理，或把店答Caddy临时改为监听8080/8443。确认无冲突后再执行初始化。
+当前80端口已有openresty站点，443未提供可用HTTPS服务。若该站点仍需保留，不要直接停止；先确认其归属和配置。店答Caddy默认监听80/443，可通过服务器`.env`中的可选配置改为其他宿主端口：
+
+```dotenv
+CADDY_HTTP_PORT=8080
+CADDY_HTTPS_PORT=8443
+```
+
+随后由现有OpenResty/Nginx按域名反向代理到这两个端口。请勿在未确认现有站点归属前执行初始化或修改其配置。
 
 将发布包中的`install-agent.sh`、`deploy-agent.sh`、`backup_sqlite.py`放在同一目录，然后以root执行：
 
@@ -121,6 +128,7 @@ curl -I https://dianda.opcopcos.cn/
 
 - 首页200；
 - `/api/health`返回`dianda-backend`；
+- `/healthz`返回`ok`（部署代理同时检查后端API、Caddy运行状态与此端点）；
 - `/docs`、`/redoc`、`/openapi.json`返回404；
 - 无令牌访问`/api/brief`返回401；
 - 正确令牌可访问管理接口。
@@ -162,7 +170,7 @@ sudo ss -lntp | grep ':80\b'
 sudo docker ps --format '{{.Names}} {{.Ports}}'
 ```
 
-可复用现有OpenResty/Nginx反向代理，或调整Caddy监听端口。
+可复用现有OpenResty/Nginx反向代理，或在`.env`设置`CADDY_HTTP_PORT=8080`与`CADDY_HTTPS_PORT=8443`后重新部署。调整端口前先确认现有站点归属，不要直接停止未知服务。
 
 ### Release下载失败
 

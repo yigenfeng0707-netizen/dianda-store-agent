@@ -96,7 +96,10 @@ curl --fail --silent --show-error --location --retry 3 \
 # A checksum manifest is public data: parse exactly one unadorned SHA-256 line.
 [[ -f "${DOWNLOAD_DIR}/${RELEASE_CHECKSUMS}" && ! -L "${DOWNLOAD_DIR}/${RELEASE_CHECKSUMS}" ]] \
     || die "Invalid checksum file."
-mapfile -t checksum_lines < <(jq -Rsr \
+checksum_lines=()
+while IFS= read -r line; do
+    checksum_lines+=("${line}")
+done < <(jq -Rsr \
     'split("\n") | map(select(length > 0)) | select(length == 1) | .[0] |
      capture("^(?<hash>[0-9A-Fa-f]{64})[ \\t]+\\*?(?<name>dianda-release\\.tar\\.gz)$") |
      "\(.hash)  \(.name)"' \
@@ -187,19 +190,8 @@ else
     log "Installing release ${RELEASE_ID} into a new immutable directory."
     mkdir -p -- "${RELEASE_DIR}"
     chmod 700 -- "${RELEASE_DIR}"
-    # Pipe a tar stream so dotfiles are copied without GNU/BSD cp differences.
-    (
-        cd -- "${SOURCE_DIR}"
-        tar -cf - .
-    ) | (
-        cd -- "${RELEASE_DIR}"
-        tar -xf -
-    )
-fi
-
-compose_cmd=(docker compose --project-directory "${SOURCE_DIR}" -f "${SOURCE_DIR}/docker-compose.yml")
-if ! "${compose_cmd[@]}" config --quiet; then
-    die "Invalid Compose configuration; current deployment was not changed."
+    # GNU cp -a SOURCE/. copies contents (including dotfiles) on the target host.
+    cp -a -- "${SOURCE_DIR}/." "${RELEASE_DIR}/"
 fi
 
 # The archive itself must be rootless; its root remains a directory.
@@ -208,8 +200,9 @@ find "${SOURCE_DIR}" -type d -exec chmod 700 {} +
 find "${SOURCE_DIR}" -type f -exec chmod 600 {} +
 
 # Never overwrite an unknown root .env. Installer creates it only when absent.
+# Compose interpolation requires these values, so inherit .env before config.
 [[ ! -L "${DEPLOY_ROOT}/.env" ]] || die "Root .env must not be a symbolic link."
-[[ -e "${DEPLOY_ROOT}/.env" || -f "${DEPLOY_ROOT}/.env.example" ]] \
+[[ -e "${DEPLOY_ROOT}/.env" ]] \
     || die "Missing root .env; run install-agent.sh with SITE_DOMAIN, ACME_EMAIL and DIANDA_ADMIN_TOKEN."
 chmod 600 -- "${DEPLOY_ROOT}/.env"
 install -m 600 -- "${DEPLOY_ROOT}/.env" "${SOURCE_DIR}/.env"
@@ -222,6 +215,11 @@ site_domain="${site_domain%\'}"
 site_domain="${site_domain#\'}"
 [[ "${site_domain}" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] \
     || die "Root .env has no valid SITE_DOMAIN."
+
+compose_cmd=(docker compose --project-directory "${SOURCE_DIR}" -f "${SOURCE_DIR}/docker-compose.yml")
+if ! "${compose_cmd[@]}" config --quiet; then
+    die "Invalid Compose configuration; current deployment was not changed."
+fi
 
 previous_target=""
 if [[ -e "${CURRENT_LINK}" || -L "${CURRENT_LINK}" ]]; then
@@ -268,8 +266,8 @@ rollback() {
     trap - EXIT
     set +e
     log "Health/deployment failure; running docker compose down."
-    docker compose down
-    local down_status=$?
+    local down_status=0
+    docker compose down || down_status=$?
     if [[ -n "${previous_target}" && -d "${previous_target}" ]]; then
         ln -sfn -- "${previous_target}" "${CURRENT_LINK}"
         log "Restored previous symlink; rebuilding previous release."
@@ -292,17 +290,30 @@ rollback() {
 }
 
 health_check() {
-    local attempt
+    local attempt backend_status caddy_status
     for (( attempt = 1; attempt <= 30; attempt++ )); do
-        if curl --fail --silent --show-error --connect-timeout 2 --max-time 5 \
-            --header "Host: ${site_domain}" \
-            http://127.0.0.1/api/health >/dev/null 2>&1; then
+        # Ask the backend directly. A Caddy HTTPS redirect is not a backend
+        # health result; this must execute inside the backend container.
+        backend_status=1
+        if docker compose exec -T backend python -c \
+            'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=3).read()' \
+            >/dev/null 2>&1; then
+            backend_status=0
+        fi
+        # Caddy must be running and serving, not crash-looping on a port bind.
+        caddy_status=1
+        if [[ "$(docker compose ps --status running --services caddy 2>/dev/null)" == "caddy" ]] \
+            && docker compose exec -T caddy wget -qO- "http://127.0.0.1/healthz" 2>/dev/null | grep -qx 'ok'; then
+            caddy_status=0
+        fi
+        if (( backend_status == 0 && caddy_status == 0 )); then
             return 0
         fi
         if (( attempt < 30 )); then
             sleep 2
         fi
     done
+    log "Health check failed (backend=${backend_status}, caddy=${caddy_status})."
     return 1
 }
 

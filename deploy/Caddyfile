@@ -4,6 +4,7 @@
 
 {$SITE_DOMAIN} {
 	encode zstd gzip
+	respond /healthz "ok"
 	reverse_proxy /api/* backend:8000
 
 	header {
