@@ -57,7 +57,7 @@ if [[ ! -e "${DEPLOY_ROOT}/.env" ]]; then
     : "${SITE_DOMAIN:=}"
     : "${ACME_EMAIL:=}"
     : "${DIANDA_ADMIN_TOKEN:=}"
-    for name in SITE_DOMAIN ACME_EMAIL DIANDA_ADMIN_TOKEN; do
+    for name in SITE_DOMAIN DIANDA_ADMIN_TOKEN; do
         value="${!name}"
         [[ -n "${value}" ]] || die "Missing ${name}; pass it in the installer environment."
         [[ "${value}" != *$'\n'* && "${value}" != *$'\r'* ]] || die "${name} must be a single line."
@@ -78,17 +78,15 @@ if [[ ! -e "${DEPLOY_ROOT}/.env" ]]; then
         {
             printf '# Managed by install-agent.sh; mode 600. Never commit this file.\n'
             printf 'SITE_DOMAIN=%s\n' "$(quote_env "${SITE_DOMAIN}")"
-            printf 'ACME_EMAIL=%s\n' "$(quote_env "${ACME_EMAIL}")"
+            if [[ -n "${ACME_EMAIL}" ]]; then
+                printf 'ACME_EMAIL=%s\n' "$(quote_env "${ACME_EMAIL}")"
+            fi
             printf 'DIANDA_ADMIN_TOKEN=%s\n' "$(quote_env "${DIANDA_ADMIN_TOKEN}")"
             printf 'DIANDA_FORCE_DEMO=1\nDIANDA_PUBLIC_DOCS=0\n'
-            for name in CADDY_HTTP_PORT CADDY_HTTPS_PORT; do
-                value="${!name:-}"
-                if [[ -n "${value}" ]]; then
-                    [[ "${value}" =~ ^[0-9]+$ ]] || die "${name} must be numeric."
-                    (( value >= 1 && value <= 65535 )) || die "${name} must be between 1 and 65535."
-                    printf '%s=%s\n' "${name}" "${value}"
-                fi
-            done
+            value="${CADDY_HTTP_PORT:-8080}"
+            [[ "${value}" =~ ^[0-9]+$ ]] || die "CADDY_HTTP_PORT must be numeric."
+            (( 10#${value} >= 1 && 10#${value} <= 65535 )) || die "CADDY_HTTP_PORT must be between 1 and 65535."
+            printf 'CADDY_HTTP_PORT=%s\n' "${value}"
         } >"${DEPLOY_ROOT}/.env"
     ) || die "Could not create .env; it may already exist. Existing file was not overwritten."
     chown "${DEPLOY_USER}:${DEPLOY_USER}" "${DEPLOY_ROOT}/.env"
@@ -135,7 +133,7 @@ EOF
 systemctl daemon-reload
 systemctl enable --now dianda-deploy.timer
 log "Installed and enabled dianda-deploy.service and its five-minute timer."
-log "Set SITE_DOMAIN, ACME_EMAIL and DIANDA_ADMIN_TOKEN in ${DEPLOY_ROOT}/.env (mode 600)."
+log "Set SITE_DOMAIN, CADDY_HTTP_PORT and DIANDA_ADMIN_TOKEN in ${DEPLOY_ROOT}/.env (mode 600)."
 log "Never paste DIANDA_ADMIN_TOKEN into logs, tickets or source control."
 log "Manual deployment: sudo systemctl start dianda-deploy.service"
 log "Deployment log: ${DEPLOY_ROOT}/deploy.log"

@@ -8,8 +8,9 @@ GitHub main 推送
   → 生成公开 Release：dianda-release.tar.gz + SHA256SUMS
   → ECS systemd timer 每5分钟检查最新 Release
   → 校验 SHA256 → SQLite 在线备份 → 切换 release
-  → Docker Compose：Caddy + FastAPI + SQLite 持久卷
-  → 公网健康检查，失败自动回滚
+  → Docker Compose：Caddy（本机8080）+ FastAPI + SQLite 持久卷
+  → 现有 NPM/OpenResty（公网443）反向代理到 Caddy
+  → 后端与 Caddy 健康检查，失败自动回滚
 ```
 
 目标域名：`dianda.opcopcos.cn`
@@ -27,33 +28,34 @@ https://yigenfeng0707-netizen.github.io/dianda-store-agent/
 - 前端在线构建不得设置`VITE_ADMIN_TOKEN`；
 - 生产环境`DIANDA_PUBLIC_DOCS=0`，关闭接口文档；
 - 默认`DIANDA_FORCE_DEMO=1`，不发送数据到外部模型；
-- 只开放80/443，不开放8000；
+- 公网只开放80/443，不开放8000或8080；8080仅监听ECS本机，供现有边缘代理访问；
 - Cloud Shell仅用于首次初始化，不保存长期凭证。
 
 ## 3. 首次初始化
 
-先确认ECS 80/443未被其他业务占用：
+先确认现有边缘服务和店答拟使用的本机端口：
 
 ```bash
-sudo ss -lntp | grep -E ':(80|443)\b' || true
+sudo ss -lntp | grep -E ':(80|443|8080)\b' || true
 sudo docker ps --format '{{.Names}} {{.Ports}}'
 ```
 
-当前80端口已有openresty站点，443未提供可用HTTPS服务。若该站点仍需保留，不要直接停止；先确认其归属和配置。店答Caddy默认监听80/443，可通过服务器`.env`中的可选配置改为其他宿主端口：
+当前80/443已由NPM/OpenResty提供，其中`npm.opcopcos.cn`可正常返回401登录页。店答默认让Caddy只发布本机8080端口，不申请证书、不接管公网80/443。现有NPM继续负责`dianda.opcopcos.cn`的TLS证书和反向代理，目标为`http://127.0.0.1:8080`。
 
-```dotenv
-CADDY_HTTP_PORT=8080
-CADDY_HTTPS_PORT=8443
+请勿停止现有OpenResty/NPM，也不要删除或修改其他域名的解析记录。
+
+推荐在Cloud Shell执行一条引导命令（自动下载、校验最新Release，并完成初始化）：
+
+```bash
+sudo -E bash -c 'export GITHUB_REPO=yigenfeng0707-netizen/dianda-store-agent SITE_DOMAIN=dianda.opcopcos.cn CADDY_HTTP_PORT=8080; curl -fsSL https://raw.githubusercontent.com/yigenfeng0707-netizen/dianda-store-agent/main/scripts/ecs/bootstrap-cloud-shell.sh | bash'
 ```
 
-随后由现有OpenResty/Nginx按域名反向代理到这两个端口。请勿在未确认现有站点归属前执行初始化或修改其配置。
-
-将发布包中的`install-agent.sh`、`deploy-agent.sh`、`backup_sqlite.py`放在同一目录，然后以root执行：
+也可将发布包中的`install-agent.sh`、`deploy-agent.sh`、`backup_sqlite.py`放在同一目录，然后以root执行：
 
 ```bash
 export GITHUB_REPO=yigenfeng0707-netizen/dianda-store-agent
 export SITE_DOMAIN=dianda.opcopcos.cn
-export ACME_EMAIL=your-real-email@example.com
+export CADDY_HTTP_PORT=8080
 export DIANDA_ADMIN_TOKEN="$(openssl rand -hex 32)"
 sudo -E bash install-agent.sh
 ```
@@ -91,7 +93,7 @@ TTL：600
 dig +short dianda.opcopcos.cn
 ```
 
-Caddy会自动申请和续期HTTPS证书。ECS安全组需允许TCP 80和443。
+公网TLS证书由现有NPM/OpenResty申请和续期，Caddy通过本机HTTP端口接收代理流量。ECS安全组保留TCP 80和443，不开放8000或8080。
 
 ## 5. CI/CD发布
 
@@ -170,7 +172,7 @@ sudo ss -lntp | grep ':80\b'
 sudo docker ps --format '{{.Names}} {{.Ports}}'
 ```
 
-可复用现有OpenResty/Nginx反向代理，或在`.env`设置`CADDY_HTTP_PORT=8080`与`CADDY_HTTPS_PORT=8443`后重新部署。调整端口前先确认现有站点归属，不要直接停止未知服务。
+默认已避开端口冲突：Caddy只发布本机8080，由现有NPM/OpenResty代理。不要停止未知服务；若8080也被占用，先检查归属，再通过`CADDY_HTTP_PORT`选择其他本机端口。
 
 ### Release下载失败
 

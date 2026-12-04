@@ -34,7 +34,7 @@ SOURCE_FILES = {
     "deploy/Caddyfile": "Caddyfile",
     "deploy/Dockerfile.backend": "Dockerfile.backend",
 }
-REQUIRED_SCRIPTS = ("deploy-agent.sh", "backup_sqlite.py", "install-agent.sh")
+REQUIRED_SCRIPTS = ("deploy-agent.sh", "backup_sqlite.py", "install-agent.sh", "bootstrap-cloud-shell.sh")
 FORBIDDEN_DIRS = {
     ".git", ".github", ".venv", "venv", "node_modules", "__pycache__",
     ".pytest_cache", ".mypy_cache", ".ruff_cache", "data", "dist",

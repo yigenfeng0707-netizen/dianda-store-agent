@@ -141,7 +141,16 @@ jobs:
                       assert mount.startswith("./frontend:"), mount
                       assert (root / mount.split(":", 1)[0]).is_dir()
               assert (root / "backend/app/main.py").is_file()
-          print("Packaged Compose and mounted frontend validated.")
+            assert compose["services"]["caddy"]["ports"] == ["${CADDY_HTTP_PORT:-8080}:80"]
+            import subprocess
+            subprocess.run([
+                "docker", "run", "--rm",
+                "-e", "SITE_DOMAIN=example.invalid",
+                "-v", f"{root}/Caddyfile:/etc/caddy/Caddyfile:ro",
+                "caddy:2-alpine", "caddy", "validate",
+                "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile",
+            ], check=True)
+          print("Packaged Compose, Caddyfile and mounted frontend validated.")
           PY
 
           compose_file="$(mktemp --suffix=.yml)"
