@@ -15,6 +15,11 @@ http://{$SITE_DOMAIN} {
 		reverse_proxy backend:8000
 	}
 
+	@docs path /docs /redoc /openapi.json
+	handle @docs {
+		respond 404
+	}
+
 	handle {
 		root * /srv/frontend
 		try_files {path} /index.html
