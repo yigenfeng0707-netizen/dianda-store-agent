@@ -74,4 +74,6 @@ unset CADDY_HTTPS_PORT
 bash "${source_dir}/scripts/ecs/install-agent.sh"
 printf 'Bootstrap complete. Configure the existing edge to proxy %s to http://127.0.0.1:%s.\n' \
     "${SITE_DOMAIN}" "${CADDY_HTTP_PORT}"
+printf 'In the existing NPM edge, proxy %s to http://%s:%s (use the ECS private IP when NPM runs in Docker).\n' \
+    "${SITE_DOMAIN}" "${ECS_PRIVATE_IP}" "${CADDY_HTTP_PORT}"
 printf 'Then run: sudo systemctl start dianda-deploy.service\n'

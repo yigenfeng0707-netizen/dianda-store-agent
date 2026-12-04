@@ -28,7 +28,7 @@ https://yigenfeng0707-netizen.github.io/dianda-store-agent/
 - 前端在线构建不得设置`VITE_ADMIN_TOKEN`；
 - 生产环境`DIANDA_PUBLIC_DOCS=0`，关闭接口文档；
 - 默认`DIANDA_FORCE_DEMO=1`，不发送数据到外部模型；
-- 公网只开放80/443，不开放8000或8080；8080仅监听ECS本机，供现有边缘代理访问；
+- 公网只开放80/443，不开放8000或8080；8080发布在ECS网卡但仅供现有边缘代理经私网访问；
 - Cloud Shell仅用于首次初始化，不保存长期凭证。
 
 ## 3. 首次初始化
@@ -40,7 +40,7 @@ sudo ss -lntp | grep -E ':(80|443|8080)\b' || true
 sudo docker ps --format '{{.Names}} {{.Ports}}'
 ```
 
-当前80/443已由NPM/OpenResty提供，其中`npm.opcopcos.cn`可正常返回401登录页。店答默认让Caddy只发布本机8080端口，不申请证书、不接管公网80/443。现有NPM继续负责`dianda.opcopcos.cn`的TLS证书和反向代理，目标为`http://127.0.0.1:8080`。
+当前80/443已由NPM/OpenResty提供，其中`npm.opcopcos.cn`可正常返回401登录页。店答默认让Caddy只发布本机8080端口，不申请证书、不接管公网80/443。现有NPM继续负责`dianda.opcopcos.cn`的TLS证书和反向代理。NPM运行在Docker容器中时，目标应填ECS私网IP`http://172.29.135.71:8080`，不要填容器自己的`127.0.0.1`。
 
 请勿停止现有OpenResty/NPM，也不要删除或修改其他域名的解析记录。
 
