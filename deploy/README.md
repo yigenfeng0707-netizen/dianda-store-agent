@@ -1,74 +1,186 @@
-# 店答公网部署
+# 店答 ECS 部署与 CI/CD
 
-## 方式一：临时隧道（最快，关闭电脑后失效）
+## 1. 架构
 
-1. 启动后端：`cd backend && ./start.sh`
-2. 启动前端：`cd frontend && npm run dev`
-3. 使用临时隧道工具将前端5173端口映射到公网HTTPS。
-4. 评审期间保持电脑和两个进程运行。
+```text
+GitHub main 推送
+  → GitHub Actions：后端测试、前端在线构建、依赖审计
+  → 生成公开 Release：dianda-release.tar.gz + SHA256SUMS
+  → ECS systemd timer 每5分钟检查最新 Release
+  → 校验 SHA256 → SQLite 在线备份 → 切换 release
+  → Docker Compose：Caddy + FastAPI + SQLite 持久卷
+  → 公网健康检查，失败自动回滚
+```
 
-该方式适合首轮快速提交，不适合年度长期经营。
+目标域名：`dianda.opcopcos.cn`
+ECS公网IP：`47.98.35.86`
+地域：华东1（杭州）
+实例：`i-bp18jcclzbwf9jw9jx95`
 
-## 方式二：云服务器（稳定，推荐年度经营）
+GitHub Pages静态演示保留为兜底：
+https://yigenfeng0707-netizen.github.io/dianda-store-agent/
 
-前置条件：
+## 2. 安全边界
 
-- 一台可访问公网的Linux服务器；
-- 一个域名，DNS A记录指向服务器；
-- 服务器开放80/443端口；
-- Docker与Docker Compose。
+- `DIANDA_ADMIN_TOKEN`只写入ECS的`/opt/dianda/.env`，权限600；
+- `.env`、数据库、备份和密钥不进入Git仓库或Release；
+- 前端在线构建不得设置`VITE_ADMIN_TOKEN`；
+- 生产环境`DIANDA_PUBLIC_DOCS=0`，关闭接口文档；
+- 默认`DIANDA_FORCE_DEMO=1`，不发送数据到外部模型；
+- 只开放80/443，不开放8000；
+- Cloud Shell仅用于首次初始化，不保存长期凭证。
 
-步骤：
+## 3. 首次初始化
 
-1. 将项目复制到服务器。
-2. 复制静态构建产物：
+先确认ECS 80/443未被其他业务占用：
 
-   ```bash
-   cd frontend
-   npm ci
-   npm run build
-   rm -rf ../deploy/frontend
-   mkdir -p ../deploy/frontend
-   cp -R dist/. ../deploy/frontend/
-   ```
+```bash
+sudo ss -lntp | grep -E ':(80|443)\b' || true
+sudo docker ps --format '{{.Names}} {{.Ports}}'
+```
 
-3. 在`deploy/.env`中填写：
+本机当前80端口已有openresty站点。若该站点仍需保留，不要直接停止；先将其配置为反向代理，或把店答Caddy临时改为监听8080/8443。确认无冲突后再执行初始化。
 
-   ```text
-   SITE_DOMAIN=dianda.example.com
-   ACME_EMAIL=you@example.com
-   DIANDA_FORCE_DEMO=1
-   DIANDA_ADMIN_TOKEN=replace-with-a-long-random-token
-   DIANDA_PUBLIC_DOCS=0
-   ```
+将发布包中的`install-agent.sh`、`deploy-agent.sh`、`backup_sqlite.py`放在同一目录，然后以root执行：
 
-4. 启动：
+```bash
+export GITHUB_REPO=yigenfeng0707-netizen/dianda-store-agent
+export SITE_DOMAIN=dianda.opcopcos.cn
+export ACME_EMAIL=your-real-email@example.com
+export DIANDA_ADMIN_TOKEN="$(openssl rand -hex 32)"
+sudo -E bash install-agent.sh
+```
 
-   ```bash
-   cd deploy
-   docker compose up -d --build
-   ```
+初始化会：
 
-5. 检查：
+- 创建`deploy`系统用户；
+- 创建`/opt/dianda/{releases,backups/database,scripts/ecs}`；
+- 创建权限600的`.env`；
+- 安装`dianda-deploy.service`和每5分钟运行的timer；
+- 保留已有`.env`，不会覆盖。
 
-   ```bash
-   curl https://dianda.example.com/api/health
-   curl -I https://dianda.example.com/
-   ```
+首次手动部署：
 
-6. 在工作台“隐私与数据”页面输入管理员令牌后，才能查看会话、纠正、统计和修改知识。令牌只保存在当前浏览器sessionStorage，不写入URL。
-7. 配置真实模型前，先确认隐私政策和数据发送范围；将`DIANDA_FORCE_DEMO`改为`0`并填写模型变量后重启backend。
-8. 公网必须设置高熵`DIANDA_ADMIN_TOKEN`；生产环境保持`DIANDA_PUBLIC_DOCS=0`关闭接口文档。
+```bash
+sudo systemctl start dianda-deploy.service
+sudo systemctl status dianda-deploy.service --no-pager
+sudo tail -n 100 /opt/dianda/deploy.log
+```
 
-## 数据与备份
+## 4. DNS与HTTPS
 
-- SQLite保存在Docker卷`backend_data`的`/data/dianda.db`。
-- 每日备份数据库卷，备份文件加密存储。
-- 域名、证书卷和数据卷均需保留；删除卷会永久删除数据。
+在阿里云DNS中新增：
 
-## 安全
+```text
+主机记录：dianda
+记录类型：A
+记录值：47.98.35.86
+TTL：600
+```
 
-- 默认强制演示引擎，不发送数据到外部模型。
-- Caddy自动申请和续期HTTPS证书。
-- 公网部署前建议增加后台访问控制、速率限制和请求体大小限制。
-- 不要把`.env`、数据库或真实用户会话提交到代码仓库。
+确认解析生效：
+
+```bash
+dig +short dianda.opcopcos.cn
+```
+
+Caddy会自动申请和续期HTTPS证书。ECS安全组需允许TCP 80和443。
+
+## 5. CI/CD发布
+
+工作流：`.github/workflows/deploy-ecs.yml`
+
+触发方式：
+
+- 推送`main`；
+- GitHub仓库页面手动执行`Deploy release`。
+
+发布步骤：
+
+1. Python 3.12运行后端测试；
+2. Node 22执行`npm ci`、`npm run build`、`npm run test:demo`、`npm audit --omit=dev`；
+3. 生成扁平布局部署包；
+4. 校验压缩包、SHA256、Compose和前端资源；
+5. 创建公开Release；
+6. ECS代理在5分钟内拉取并部署。
+
+Release附件固定为：
+
+- `dianda-release.tar.gz`
+- `SHA256SUMS`
+- `release.json`
+
+## 6. 健康检查
+
+```bash
+curl -fsS https://dianda.opcopcos.cn/api/health
+curl -I https://dianda.opcopcos.cn/
+```
+
+预期：
+
+- 首页200；
+- `/api/health`返回`dianda-backend`；
+- `/docs`、`/redoc`、`/openapi.json`返回404；
+- 无令牌访问`/api/brief`返回401；
+- 正确令牌可访问管理接口。
+
+功能烟测：
+
+- 已知问题返回引用；
+- 未知菜品转人工；
+- 多门店数据隔离；
+- CSV模板下载和导入；
+- 经营分析只基于导入数据；
+- 会话删除生效。
+
+## 7. 备份与回滚
+
+数据库位于Docker卷`dianda_backend_data`。部署代理在切换版本前，通过SQLite在线备份API生成一致性备份，保留最近10份：
+
+```text
+/opt/dianda/backups/database/
+```
+
+健康检查失败时：
+
+1. 停止新版本；
+2. 恢复`current`软链接到上一release；
+3. 重新构建并启动上一版本；
+4. 再次执行健康检查。
+
+普通回滚只回滚应用和前端，不自动回滚数据库。数据库迁移必须保持向后兼容。
+
+## 8. 常见问题
+
+### 80端口被占用
+
+不要直接停止未知服务。先确认站点和容器：
+
+```bash
+sudo ss -lntp | grep ':80\b'
+sudo docker ps --format '{{.Names}} {{.Ports}}'
+```
+
+可复用现有OpenResty/Nginx反向代理，或调整Caddy监听端口。
+
+### Release下载失败
+
+检查ECS能否访问GitHub：
+
+```bash
+curl -I https://github.com/
+curl -I https://api.github.com/repos/yigenfeng0707-netizen/dianda-store-agent/releases/latest
+```
+
+### 部署无反应
+
+```bash
+sudo systemctl start dianda-deploy.service
+sudo journalctl -u dianda-deploy.service -n 100 --no-pager
+sudo tail -n 100 /opt/dianda/deploy.log
+```
+
+### 管理员令牌丢失
+
+不要从日志或聊天中找回。编辑`/opt/dianda/.env`，生成新的高熵令牌并重启backend。令牌只保存在服务器和当前浏览器sessionStorage中。
