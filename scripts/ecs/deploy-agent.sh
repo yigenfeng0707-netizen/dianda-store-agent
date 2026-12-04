@@ -61,7 +61,7 @@ cleanup() {
 trap 'status=$?; cleanup; if (( status != 0 )); then log "Deployment failed (exit ${status})."; fi' EXIT
 
 readonly API_URL="https://api.github.com/repos/${REPO}/releases/latest"
-curl --fail --silent --show-error --location --retry 3 \
+curl --fail --silent --show-error --location --retry 5 \
     --connect-timeout 10 --max-time 60 \
     "${API_URL}" --output "${DOWNLOAD_DIR}/release.json"
 
@@ -88,10 +88,10 @@ checksums_url="$(jq -r '.assets[] | select(.name == "SHA256SUMS") | .browser_dow
 [[ "$(jq '[.assets[] | select(.name == "SHA256SUMS")] | length' "${DOWNLOAD_DIR}/release.json")" -eq 1 ]] \
     || die "Release contains duplicate checksum assets."
 
-curl --fail --silent --show-error --location --retry 3 \
+curl --fail --silent --show-error --location --retry 5 \
     --connect-timeout 10 --max-time 300 \
     "${archive_url}" --output "${DOWNLOAD_DIR}/${RELEASE_ARCHIVE}"
-curl --fail --silent --show-error --location --retry 3 \
+curl --fail --silent --show-error --location --retry 5 \
     --connect-timeout 10 --max-time 60 \
     "${checksums_url}" --output "${DOWNLOAD_DIR}/${RELEASE_CHECKSUMS}"
 
@@ -306,10 +306,11 @@ health_check() {
         fi
         # Caddy must be running and serving, not crash-looping on a port bind.
         caddy_status=1
+        local caddy_health
         if [[ "$(docker compose ps --status running --services caddy 2>/dev/null)" == "caddy" ]] \
-            && docker compose exec -T caddy wget -qO- \
-                --header="Host: ${site_domain}" "http://127.0.0.1/api/health" 2>/dev/null \
-                | grep -q '"service":"dianda-backend"'; then
+            && caddy_health="$(docker compose exec -T caddy wget -qO- \
+                --header="Host: ${site_domain}" "http://127.0.0.1/api/health" 2>/dev/null)" \
+            && grep -q '"service":"dianda-backend"' <<<"${caddy_health}"; then
             caddy_status=0
         fi
         if (( backend_status == 0 && caddy_status == 0 )); then

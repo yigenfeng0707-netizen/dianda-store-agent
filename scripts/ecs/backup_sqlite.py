@@ -174,7 +174,10 @@ def main():
             os.fsync(database.fileno())
         os.replace(temporary_path, final_path)
     finally:
-        temporary_path.unlink(missing_ok=True)
+        try:
+            temporary_path.unlink()
+        except FileNotFoundError:
+            pass
 
     retain_backups(backup_dir, args.keep, final_path)
     log(f"Backup complete: {final_path}")

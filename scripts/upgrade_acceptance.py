@@ -9,8 +9,6 @@ import http.client
 import io
 import json
 import os
-import subprocess
-import tempfile
 import urllib.parse
 import uuid
 from datetime import datetime, timezone
@@ -59,28 +57,12 @@ def multipart(field: str, filename: str, data: bytes, file_type: str = "text/csv
 
 
 def upload_csv(base: str, filename: str, data: bytes) -> tuple[int, object]:
-    """Use curl for multipart to avoid urllib/http.client transfer differences."""
-    token = os.getenv("DIANDA_ADMIN_TOKEN", "").strip()
-    with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as file:
-        file.write(data)
-        path = file.name
-    try:
-        command = [
-            "curl", "--silent", "--show-error", "--write-out", "\n%{http_code}",
-            "-X", "POST", f"{base.rstrip('/')}/api/business/import?store_id=store-demo",
-            "-H", f"X-Admin-Token: {token}", "-F", f"file=@{path};filename={filename};type=text/csv",
-        ]
-        result = subprocess.run(command, capture_output=True, text=True, check=False, timeout=30)
-        if result.returncode != 0:
-            raise RuntimeError(result.stderr.strip())
-        body, status = result.stdout.rsplit("\n", 1)
-        try:
-            parsed = json.loads(body)
-        except json.JSONDecodeError:
-            parsed = {"raw": body[:500]}
-        return int(status), parsed
-    finally:
-        Path(path).unlink(missing_ok=True)
+    """Send multipart directly so the check also runs inside the backend image."""
+    body, content_type = multipart("file", filename, data)
+    return request(
+        base, "POST", "/api/business/import?store_id=store-demo",
+        raw=body, content_type=content_type, admin=True,
+    )
 
 
 def main() -> int:
