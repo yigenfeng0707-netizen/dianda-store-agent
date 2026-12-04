@@ -18,6 +18,8 @@ ECS公网IP：`47.98.35.86`
 地域：华东1（杭州）
 实例：`i-bp18jcclzbwf9jw9jx95`
 
+线上应用：https://dianda.opcopcos.cn/ （HTTPS已签发，HTTP自动跳转）
+
 GitHub Pages静态演示保留为兜底：
 https://yigenfeng0707-netizen.github.io/dianda-store-agent/
 

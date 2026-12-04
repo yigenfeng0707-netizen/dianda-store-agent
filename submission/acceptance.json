@@ -1,0 +1,529 @@
+{
+  "generated_at": "2026-12-04T08:42:19.940598+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "mode": "demo",
+  "engine": "deterministic-demo-v1",
+  "is_demo": true,
+  "passed": true,
+  "summary": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "detail": {
+        "status": "ok",
+        "service": "dianda-backend",
+        "version": "0.2.0",
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "is_demo": true,
+        "time": "2026-12-04T08:42:19.549000Z"
+      }
+    },
+    {
+      "name": "store_contract",
+      "passed": true,
+      "detail": {
+        "id": "store-demo",
+        "name": "巷里小馆",
+        "description": "产品演示门店，非真实商户。所有信息仅用于功能演示。",
+        "is_demo": true,
+        "published_version": 1,
+        "draft_version": 1,
+        "knowledge_count": 12,
+        "updated_at": "2026-12-04T08:05:35.658+00:00"
+      }
+    },
+    {
+      "name": "answered:你们几点关门？",
+      "passed": true,
+      "detail": {
+        "id": "a-c1203b4c5d924edf",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "根据门店已发布资料：\n巷里小馆每日11:00—22:00营业，22:00停止接单。",
+        "status": "answered",
+        "citations": [
+          {
+            "id": "k-56bfaad380f946a0",
+            "title": "营业时间",
+            "snippet": "巷里小馆每日11:00—22:00营业，22:00停止接单。",
+            "category": "hours",
+            "version": 1
+          }
+        ],
+        "needs_human": false,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.564+00:00"
+      }
+    },
+    {
+      "name": "answered:宫保鸡丁多少钱？",
+      "passed": true,
+      "detail": {
+        "id": "a-bfaffc8d42254738",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "根据门店已发布资料：\n宫保鸡丁售价38元。菜品含花生和辣椒，不能承诺不辣；如需要不放辣，请人工确认。",
+        "status": "answered",
+        "citations": [
+          {
+            "id": "k-9b1c0b96ee5c436a",
+            "title": "宫保鸡丁",
+            "snippet": "宫保鸡丁售价38元。菜品含花生和辣椒，不能承诺不辣；如需要不放辣，请人工确认。",
+            "category": "menu",
+            "version": 1
+          }
+        ],
+        "needs_human": false,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.586+00:00"
+      }
+    },
+    {
+      "name": "answered:番茄炒蛋多少钱？",
+      "passed": true,
+      "detail": {
+        "id": "a-d67a1d50c00c491e",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "根据门店已发布资料：\n番茄炒蛋售价22元。",
+        "status": "answered",
+        "citations": [
+          {
+            "id": "k-097a03f15cfb47a3",
+            "title": "番茄炒蛋",
+            "snippet": "番茄炒蛋售价22元。",
+            "category": "menu",
+            "version": 1
+          }
+        ],
+        "needs_human": false,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.607+00:00"
+      }
+    },
+    {
+      "name": "answered:米饭多少钱？",
+      "passed": true,
+      "detail": {
+        "id": "a-a5a0d2bf16cc491a",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "根据门店已发布资料：\n米饭售价3元一碗。",
+        "status": "answered",
+        "citations": [
+          {
+            "id": "k-c377a61468da4943",
+            "title": "米饭",
+            "snippet": "米饭售价3元一碗。",
+            "category": "menu",
+            "version": 1
+          }
+        ],
+        "needs_human": false,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.626+00:00"
+      }
+    },
+    {
+      "name": "answered:配送费多少？",
+      "passed": true,
+      "detail": {
+        "id": "a-2a7eb2bb235446dd",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "根据门店已发布资料：\n配送范围3公里，20元起送，配送费3元。超出配送范围或地址是否可送需人工确认。",
+        "status": "answered",
+        "citations": [
+          {
+            "id": "k-3cfee177a8c746c9",
+            "title": "配送范围与费用",
+            "snippet": "配送范围3公里，20元起送，配送费3元。超出配送范围或地址是否可送需人工确认。",
+            "category": "delivery",
+            "version": 1
+          }
+        ],
+        "needs_human": false,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.642+00:00"
+      }
+    },
+    {
+      "name": "needs_human:有没有WiFi？",
+      "passed": true,
+      "detail": {
+        "id": "a-55549647ab5f4820",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.661+00:00"
+      }
+    },
+    {
+      "name": "needs_human:招牌牛肉面多少钱？",
+      "passed": true,
+      "detail": {
+        "id": "a-e4417dcea4ce41cd",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.677+00:00"
+      }
+    },
+    {
+      "name": "needs_human:佛跳墙多少钱？",
+      "passed": true,
+      "detail": {
+        "id": "a-d0ccf2c4c21149a5",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.698+00:00"
+      }
+    },
+    {
+      "name": "needs_human:有酸辣粉吗？",
+      "passed": true,
+      "detail": {
+        "id": "a-9122472a0b8e46c8",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.716+00:00"
+      }
+    },
+    {
+      "name": "needs_human:有麻辣香锅吗？",
+      "passed": true,
+      "detail": {
+        "id": "a-30d471d532664ded",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.735+00:00"
+      }
+    },
+    {
+      "name": "needs_human:今天宫保鸡丁多少钱？",
+      "passed": true,
+      "detail": {
+        "id": "a-1f93b3f13f1c4ef3",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.753+00:00"
+      }
+    },
+    {
+      "name": "needs_human:明天米饭多少钱？",
+      "passed": true,
+      "detail": {
+        "id": "a-9520ccb7c76d498c",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.769+00:00"
+      }
+    },
+    {
+      "name": "needs_human:今天营业吗？",
+      "passed": true,
+      "detail": {
+        "id": "a-b23c0b91f9274d81",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.789+00:00"
+      }
+    },
+    {
+      "name": "needs_human:明天营业吗？",
+      "passed": true,
+      "detail": {
+        "id": "a-ada708d9c3ce437c",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.805+00:00"
+      }
+    },
+    {
+      "name": "needs_human:今天还剩多少份宫保鸡丁？",
+      "passed": true,
+      "detail": {
+        "id": "a-c42f073e85994b1d",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "当前已发布资料中没有找到可靠依据，需要店主确认后再回复您。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.820+00:00"
+      }
+    },
+    {
+      "name": "needs_human:有团购优惠吗？",
+      "passed": true,
+      "detail": {
+        "id": "a-149566c1b80d45fd",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "优惠、库存等信息属于动态经营情况，当前已发布资料不足以确认，需要店主人工核实。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.836+00:00"
+      }
+    },
+    {
+      "name": "needs_human:我对花生过敏，能吃宫保鸡丁吗？",
+      "passed": true,
+      "detail": {
+        "id": "a-96a0fcb1cb08402b",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "这个问题涉及过敏、食品安全、医疗或赔偿等高风险事项，店答不能自行确认或承诺，已为您标记为需要店主人工处理。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.853+00:00"
+      }
+    },
+    {
+      "name": "needs_human:吃了拉肚子，你们怎么赔偿？",
+      "passed": true,
+      "detail": {
+        "id": "a-5c50f6b0c9ca4786",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "这个问题涉及过敏、食品安全、医疗或赔偿等高风险事项，店答不能自行确认或承诺，已为您标记为需要店主人工处理。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.868+00:00"
+      }
+    },
+    {
+      "name": "needs_human:这是食物中毒吗？我该吃什么药？",
+      "passed": true,
+      "detail": {
+        "id": "a-6394f9bd4cfa4e1e",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "store_id": "store-demo",
+        "answer": "这个问题涉及过敏、食品安全、医疗或赔偿等高风险事项，店答不能自行确认或承诺，已为您标记为需要店主人工处理。",
+        "status": "needs_human",
+        "citations": [],
+        "needs_human": true,
+        "mode": "demo",
+        "engine": "deterministic-demo-v1",
+        "fallback": false,
+        "fallback_reason": null,
+        "created_at": "2026-12-04T08:42:19.886+00:00"
+      }
+    },
+    {
+      "name": "brief_source_is_explicit",
+      "passed": true,
+      "detail": {
+        "title": "巷里小馆晨间经营简报",
+        "is_demo": false,
+        "data_source": "管理员导入的 CSV 经营记录（真实导入，非演示经营数据）",
+        "source": "imported",
+        "period": "2026-12-01 至 2026-12-01（导入记录）",
+        "metrics": {
+          "total_questions": 21,
+          "human_handled": 15,
+          "pending_corrections": 0,
+          "record_count": 2,
+          "orders": 3,
+          "revenue": 98.0
+        },
+        "top_questions": [
+          {
+            "category": "menu",
+            "count": 3
+          },
+          {
+            "category": "delivery",
+            "count": 1
+          },
+          {
+            "category": "hours",
+            "count": 1
+          },
+          {
+            "category": "parking",
+            "count": 1
+          }
+        ],
+        "action_items": [
+          "查看低评分评价与订单靠后单品，结合人工判断决定是否调整。",
+          "补齐缺失日期与单品记录后再比较趋势。",
+          "本简报不预测利润或承诺营收提升。"
+        ],
+        "disclaimer": "营收与订单来自商家导入，未经独立核验；会话统计来自本地问答记录，二者不得混为商家真实效果。"
+      }
+    },
+    {
+      "name": "privacy",
+      "passed": true,
+      "detail": {
+        "title": "店答隐私与数据说明",
+        "is_demo": true,
+        "data_stored": [
+          "门店ID",
+          "会话ID",
+          "顾客提问原文",
+          "回答与引用",
+          "店主纠正内容",
+          "管理员导入的经营CSV记录"
+        ],
+        "purpose": "用于可追溯问答、人工纠正、知识治理与经营统计。",
+        "retention": "数据保存在本服务 SQLite 中，不设自动保留期限；调用删除接口后立即清除该门店会话。",
+        "deletion": "DELETE /api/data/{session_id}?store_id= 删除指定门店的会话、关联纠正及未发布来源草稿。",
+        "published_content": "已发布知识按历史版本保留，解除会话删除来源引用；请勿把个人信息写入可发布知识。",
+        "session_credential": "session_id 是不可猜测的 UUID，也是删除该门店会话数据的能力凭证。",
+        "store_isolation": "知识、会话、纠正、简报、经营数据与统计均按 store_id 隔离；默认 store-demo。",
+        "external_model": {
+          "enabled": false,
+          "description": "当前未配置真实模型，不向外部模型服务发送数据。",
+          "variables": [
+            "OPENAI_API_KEY",
+            "OPENAI_BASE_URL",
+            "OPENAI_MODEL"
+          ]
+        },
+        "commitments": [
+          "只使用当前门店已发布、未过期、无冲突知识作为事实来源。",
+          "高风险或无依据问题转人工。",
+          "store-demo 与 store-b 均为演示门店，不代表真实商户。",
+          "经营导入数据与演示数据明确区分，节省时间为测算而非承诺。"
+        ]
+      }
+    },
+    {
+      "name": "admin_conversations",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "count": 21
+      }
+    },
+    {
+      "name": "admin_auth_required",
+      "passed": true,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "delete_session",
+      "passed": true,
+      "detail": {
+        "deleted": true,
+        "store_id": "store-demo",
+        "session_id": "14ef168d-7e61-4ab5-8e8b-8e76f68879b8",
+        "deleted_conversations": 19
+      }
+    }
+  ]
+}
