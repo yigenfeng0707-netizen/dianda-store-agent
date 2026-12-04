@@ -120,6 +120,8 @@ def validate_compose(compose: str) -> None:
         raise ValueError("Generated Compose backend build context must be '.'")
     if not re.search(r"(?m)^\s{6}dockerfile:\s*Dockerfile\.backend\s*(?:#.*)?$", compose):
         raise ValueError("Generated Compose dockerfile must be 'Dockerfile.backend'")
+    if not re.search(r"(?m)^\s{8}PIP_INDEX_URL:\s*\$\{PIP_INDEX_URL:-https://pypi\.org/simple\}\s*$", compose):
+        raise ValueError("Generated Compose must expose the PIP_INDEX_URL build argument")
     if not re.search(r"(?m)^\s+- \./frontend:/srv/frontend:ro\s*(?:#.*)?$", compose):
         raise ValueError("Generated Compose must mount './frontend:/srv/frontend:ro'")
     if "./Caddyfile:/etc/caddy/Caddyfile:ro" not in compose:
@@ -294,7 +296,9 @@ def self_test() -> None:
             "  backend:\n"
             "    build:\n"
             "      context: ..\n"
-            "      dockerfile: deploy/Dockerfile.backend\n",
+            "      dockerfile: deploy/Dockerfile.backend\n"
+            "      args:\n"
+            "        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}\n",
             encoding="utf-8",
         )
         for relative in (APP_DIR / "main.py", DIST / "index.html", DIST / "assets/app.js"):

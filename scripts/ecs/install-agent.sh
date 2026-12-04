@@ -83,6 +83,11 @@ if [[ ! -e "${DEPLOY_ROOT}/.env" ]]; then
             fi
             printf 'DIANDA_ADMIN_TOKEN=%s\n' "$(quote_env "${DIANDA_ADMIN_TOKEN}")"
             printf 'DIANDA_FORCE_DEMO=1\nDIANDA_PUBLIC_DOCS=0\n'
+            if [[ -n "${PIP_INDEX_URL:-}" ]]; then
+                [[ "${PIP_INDEX_URL}" != *"'"* && "${PIP_INDEX_URL}" != *$'\n'* && "${PIP_INDEX_URL}" != *$'\r'* ]] \
+                    || die "PIP_INDEX_URL must be a safe single-line URL."
+                printf 'PIP_INDEX_URL=%s\n' "$(quote_env "${PIP_INDEX_URL}")"
+            fi
             value="${CADDY_HTTP_PORT:-8080}"
             [[ "${value}" =~ ^[0-9]+$ ]] || die "CADDY_HTTP_PORT must be numeric."
             (( 10#${value} >= 1 && 10#${value} <= 65535 )) || die "CADDY_HTTP_PORT must be between 1 and 65535."

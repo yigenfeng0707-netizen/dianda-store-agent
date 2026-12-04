@@ -135,6 +135,7 @@ jobs:
               assert compose["services"]["backend"]["build"] == {
                   "context": ".",
                   "dockerfile": "Dockerfile.backend",
+                  "args": {"PIP_INDEX_URL": "${PIP_INDEX_URL:-https://pypi.org/simple}"},
               }
               for mount in compose["services"]["caddy"]["volumes"]:
                   if mount.endswith(":/srv/frontend:ro"):
